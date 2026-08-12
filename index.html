@@ -3,259 +3,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>WEBMAKER</title>
+<title>WEBMAKER - Website Builder</title>
 
 <style>
 *{
   box-sizing:border-box;
   margin:0;
   padding:0;
+  font-family:Arial,sans-serif;
 }
 
 body{
-  font-family:Arial,sans-serif;
-  background:#090d17;
+  background:#080d18;
   color:white;
 }
 
 header{
-  height:70px;
-  padding:0 20px;
+  padding:18px 7%;
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid #252c3d;
+  align-items:center;
+  border-bottom:1px solid #20283a;
+  position:sticky;
+  top:0;
+  background:#080d18;
+  z-index:10;
 }
 
 .logo{
-  font-size:24px;
+  font-size:25px;
   font-weight:bold;
+  color:#4da3ff;
 }
 
 button{
   border:0;
-  cursor:pointer;
+  border-radius:10px;
+  padding:13px 20px;
   font-size:16px;
-}
-
-.top-btn{
-  background:white;
-  color:#111827;
-  padding:11px 17px;
-  border-radius:9px;
   font-weight:bold;
+  cursor:pointer;
 }
 
-.page{
-  display:none;
-  min-height:calc(100vh - 70px);
-  padding:45px 20px;
-}
-
-.active{
-  display:block;
+.topBtn,.generateBtn{
+  background:#339af0;
+  color:white;
 }
 
 .hero{
-  max-width:850px;
-  margin:auto;
   text-align:center;
-  padding:65px 10px;
+  padding:80px 20px;
 }
 
 .hero h1{
-  font-size:46px;
-  line-height:1.1;
+  font-size:48px;
+  margin-bottom:18px;
 }
 
 .hero h1 span{
-  color:#7c5cff;
+  color:#4da3ff;
 }
 
 .hero p{
-  color:#aeb6c8;
-  max-width:600px;
-  margin:20px auto 30px;
-  line-height:1.6;
+  color:#aeb8ca;
+  font-size:19px;
+  margin-bottom:30px;
 }
 
-.main-btn{
-  background:#7c5cff;
-  color:white;
-  padding:15px 24px;
-  border-radius:10px;
-  font-weight:bold;
-}
-
-.cards{
-  max-width:1000px;
+.container{
+  max-width:900px;
   margin:auto;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+  padding:30px 20px 80px;
 }
 
-.card{
-  background:#151b29;
-  border:1px solid #273044;
-  border-radius:17px;
-  padding:30px 20px;
-  text-align:center;
-  cursor:pointer;
-}
-
-.card:hover{
-  border-color:#7c5cff;
-}
-
-.icon{
-  font-size:42px;
-  margin-bottom:15px;
-}
-
-.card h3{
-  margin-bottom:10px;
-}
-
-.card p{
-  color:#aeb6c8;
-  line-height:1.5;
-}
-
-.back{
-  background:#252d40;
-  color:white;
-  padding:10px 17px;
-  border-radius:8px;
-  margin-bottom:25px;
+.hidden{
+  display:none;
 }
 
 .title{
   text-align:center;
-  margin-bottom:35px;
+  margin-bottom:30px;
 }
 
-.title h1{
-  font-size:36px;
+.title h2{
+  font-size:34px;
   margin-bottom:10px;
 }
 
 .title p{
-  color:#aeb6c8;
+  color:#9da8bb;
 }
 
-.editor{
-  max-width:1100px;
-  margin:auto;
+.types{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:25px;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-bottom:30px;
 }
 
-.panel{
-  background:#151b29;
-  border:1px solid #273044;
-  border-radius:16px;
+.type{
+  background:#141b2b;
+  border:1px solid #29344b;
+  border-radius:18px;
+  padding:30px 15px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.type:hover{
+  transform:translateY(-4px);
+  border-color:#339af0;
+}
+
+.type .emoji{
+  font-size:45px;
+  margin-bottom:15px;
+}
+
+.type h3{
+  margin-bottom:8px;
+}
+
+.type p{
+  color:#9da8bb;
+}
+
+.form{
+  background:#111827;
   padding:25px;
+  border-radius:18px;
+  border:1px solid #273248;
 }
 
-.panel h2{
-  margin-bottom:20px;
-}
-
-label{
+.form label{
   display:block;
   margin:16px 0 7px;
   font-weight:bold;
 }
 
-input,textarea{
+.form input,
+.form textarea,
+.form select{
   width:100%;
-  padding:13px;
-  border-radius:8px;
-  border:1px solid #354057;
-  background:#0b101c;
+  padding:14px;
+  border-radius:9px;
+  border:1px solid #354158;
+  background:#080d18;
   color:white;
   font-size:16px;
 }
 
-textarea{
+.form textarea{
   min-height:110px;
   resize:vertical;
 }
 
-.save{
-  width:100%;
-  margin-top:22px;
-  padding:14px;
-  border-radius:9px;
-  background:#7c5cff;
+.actions{
+  display:flex;
+  gap:12px;
+  margin-top:25px;
+}
+
+.backBtn{
+  background:#293247;
   color:white;
-  font-weight:bold;
 }
 
 .preview{
+  margin-top:30px;
   background:white;
-  color:#111827;
-  min-height:430px;
-  border-radius:13px;
+  color:#111;
+  border-radius:18px;
   overflow:hidden;
 }
 
-.preview-top{
-  padding:18px;
-  border-bottom:1px solid #ddd;
-  font-weight:bold;
+.previewHead{
+  padding:55px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#1677ff,#7138ff);
+  color:white;
 }
 
-.preview-body{
-  padding:70px 25px;
+.previewHead h1{
+  font-size:38px;
+  margin-bottom:12px;
+}
+
+.previewBody{
+  padding:30px 20px;
+}
+
+.previewBody h2{
+  margin-bottom:10px;
+}
+
+.previewBody p{
+  color:#555;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+.contact{
+  background:#f1f5f9;
+  padding:25px;
   text-align:center;
 }
 
-.preview-body h1{
-  font-size:30px;
-  margin-bottom:18px;
+footer{
+  text-align:center;
+  padding:30px;
+  color:#78859a;
+  border-top:1px solid #20283a;
 }
 
-.preview-body p{
-  color:#555;
-  line-height:1.6;
-  margin-bottom:25px;
-}
-
-.preview-body button{
-  background:#7c5cff;
-  color:white;
-  padding:12px 22px;
-  border-radius:8px;
-}
-
-.message{
-  display:none;
-  position:fixed;
-  left:50%;
-  bottom:25px;
-  transform:translateX(-50%);
-  background:#151b29;
-  border:1px solid #7c5cff;
-  padding:15px 22px;
-  border-radius:10px;
-  z-index:10;
-}
-
-@media(max-width:750px){
-  .cards{
-    grid-template-columns:1fr;
-  }
-
-  .editor{
-    grid-template-columns:1fr;
-  }
-
+@media(max-width:700px){
   .hero h1{
     font-size:36px;
+  }
+
+  .types{
+    grid-template-columns:1fr;
+  }
+
+  .actions{
+    flex-direction:column;
   }
 }
 </style>
@@ -264,308 +236,234 @@ textarea{
 <body>
 
 <header>
-  <div class="logo">WEBMAKER</div>
-  <button class="top-btn" onclick="showPage('choose')">
-    Start Creating
-  </button>
+  <div class="logo">WEBMAKER 🚀</div>
+  <button class="topBtn" onclick="startBuilder()">Create Website</button>
 </header>
 
-
 <!-- HOME -->
-<section id="home" class="page active">
-
+<section id="home">
   <div class="hero">
-    <h1>
-      Build Your Website
-      <br>
-      <span>In Minutes.</span>
-    </h1>
-
-    <p>
-      Create beautiful websites easily with WEBMAKER.
-      No coding experience required.
-    </p>
-
-    <button class="main-btn" onclick="showPage('choose')">
-      🚀 Create Website
-    </button>
+    <h1>Build Your Website <span>In Minutes.</span></h1>
+    <p>Create beautiful websites easily without complicated coding.</p>
+    <button class="topBtn" onclick="startBuilder()">🚀 Start Creating</button>
   </div>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="icon">🎨</div>
-      <h3>Easy Design</h3>
-      <p>Customize your website easily.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">⚡</div>
-      <h3>Fast Builder</h3>
-      <p>Build websites quickly.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🌐</div>
-      <h3>Publish</h3>
-      <p>Publish your website online.</p>
-    </div>
-
-  </div>
-
 </section>
 
-
-<!-- CHOOSE -->
-<section id="choose" class="page">
-
-  <button class="back" onclick="showPage('home')">
-    ← Back
-  </button>
+<!-- BUILDER -->
+<section id="builder" class="container hidden">
 
   <div class="title">
-    <h1>Create Your Website 🚀</h1>
+    <h2>Create Your Website 🚀</h2>
     <p>Choose what you want to create.</p>
   </div>
 
-  <div class="cards">
+  <div class="types">
 
-    <div class="card" onclick="openEditor('Business Website')">
-      <div class="icon">💼</div>
-      <h3>Business Website</h3>
-      <p>Create a professional business website.</p>
+    <div class="type" onclick="chooseType('Business')">
+      <div class="emoji">💼</div>
+      <h3>Business</h3>
+      <p>Professional business website</p>
     </div>
 
-    <div class="card" onclick="openEditor('Portfolio')">
-      <div class="icon">👨‍💻</div>
+    <div class="type" onclick="chooseType('Portfolio')">
+      <div class="emoji">👨‍💻</div>
       <h3>Portfolio</h3>
-      <p>Create your personal portfolio.</p>
+      <p>Personal portfolio website</p>
     </div>
 
-    <div class="card" onclick="openEditor('Online Shop')">
-      <div class="icon">🛒</div>
+    <div class="type" onclick="chooseType('Shop')">
+      <div class="emoji">🛒</div>
       <h3>Online Shop</h3>
-      <p>Create your own online store.</p>
+      <p>Simple online store</p>
     </div>
 
   </div>
 
-</section>
+  <div id="formBox" class="form hidden">
 
+    <h2 id="formTitle">Website Details</h2>
 
-<!-- EDITOR -->
-<section id="editorPage" class="page">
+    <label>Website Name</label>
+    <input id="siteName" placeholder="Example: Guru Fashion">
 
-  <button class="back" onclick="showPage('choose')">
-    ← Back
-  </button>
+    <label>Your Name / Business Name</label>
+    <input id="ownerName" placeholder="Example: Guru">
 
-  <div class="title">
-    <h1>Website Editor 🛠️</h1>
-    <p id="typeText">Create your website.</p>
-  </div>
+    <label>Description</label>
+    <textarea id="description"
+      placeholder="Write something about your website..."></textarea>
 
-  <div class="editor">
+    <label>Phone Number</label>
+    <input id="phone" placeholder="+91 9876543210">
 
-    <!-- CONTROLS -->
-    <div class="panel">
+    <label>Email</label>
+    <input id="email" placeholder="example@gmail.com">
 
-      <h2>Customize</h2>
+    <label>Website Theme</label>
+    <select id="theme">
+      <option value="blue">Blue</option>
+      <option value="purple">Purple</option>
+      <option value="green">Green</option>
+      <option value="dark">Dark</option>
+    </select>
 
-      <label>Website Name</label>
-      <input
-        id="siteName"
-        type="text"
-        placeholder="My Business"
-        oninput="updatePreview()"
-      >
-
-      <label>Heading</label>
-      <input
-        id="siteHeading"
-        type="text"
-        placeholder="Welcome to My Business"
-        oninput="updatePreview()"
-      >
-
-      <label>Description</label>
-      <textarea
-        id="siteDescription"
-        placeholder="Tell people about your business..."
-        oninput="updatePreview()"
-      ></textarea>
-
-      <label>Button Text</label>
-      <input
-        id="siteButton"
-        type="text"
-        placeholder="Contact Us"
-        oninput="updatePreview()"
-      >
-
-      <button class="save" onclick="saveWebsite()">
-        💾 Save Website
+    <div class="actions">
+      <button class="backBtn" onclick="goHome()">← Back</button>
+      <button class="generateBtn" onclick="generateWebsite()">
+        ✨ Generate Website
       </button>
-
     </div>
 
+  </div>
 
-    <!-- LIVE PREVIEW -->
-    <div class="panel">
+  <!-- PREVIEW -->
+  <div id="previewBox" class="preview hidden">
 
-      <h2>Live Preview 👀</h2>
+    <div id="previewHead" class="previewHead">
+      <h1 id="previewName">My Website</h1>
+      <p id="previewOwner">Welcome</p>
+    </div>
 
-      <div class="preview">
+    <div class="previewBody">
+      <h2>About</h2>
+      <p id="previewDescription"></p>
 
-        <div class="preview-top">
-          <span id="previewName">My Business</span>
-        </div>
+      <h2>What We Offer</h2>
+      <p>
+        Quality service, simple experience and professional solutions
+        for everyone.
+      </p>
+    </div>
 
-        <div class="preview-body">
-
-          <h1 id="previewHeading">
-            Welcome to My Business
-          </h1>
-
-          <p id="previewDescription">
-            Tell people about your business...
-          </p>
-
-          <button id="previewButton">
-            Contact Us
-          </button>
-
-        </div>
-
-      </div>
-
+    <div class="contact">
+      <h2>Contact Us</h2>
+      <p id="previewContact"></p>
     </div>
 
   </div>
 
 </section>
 
-
-<div id="message" class="message">
-  Website saved successfully! 🎉
-</div>
-
+<footer>
+  © 2026 WEBMAKER. Build your website easily.
+</footer>
 
 <script>
 
-function showPage(page){
+let selectedType = "";
 
-  document.querySelectorAll(".page").forEach(function(p){
-    p.classList.remove("active");
-  });
+function startBuilder(){
 
-  document.getElementById(page).classList.add("active");
+  document.getElementById("home").classList.add("hidden");
+
+  document.getElementById("builder").classList.remove("hidden");
 
   window.scrollTo(0,0);
 }
 
+function goHome(){
 
-function openEditor(type){
+  document.getElementById("builder").classList.add("hidden");
 
-  showPage("editorPage");
+  document.getElementById("home").classList.remove("hidden");
 
-  document.getElementById("typeText").innerText =
-    "Create your " + type + ".";
+  document.getElementById("formBox").classList.add("hidden");
+
+  document.getElementById("previewBox").classList.add("hidden");
+
+  window.scrollTo(0,0);
 }
 
+function chooseType(type){
 
-function updatePreview(){
+  selectedType = type;
 
-  var name =
-    document.getElementById("siteName").value;
+  document.getElementById("formBox").classList.remove("hidden");
 
-  var heading =
-    document.getElementById("siteHeading").value;
+  document.getElementById("previewBox").classList.add("hidden");
 
-  var description =
-    document.getElementById("siteDescription").value;
+  document.getElementById("formTitle").innerText =
+    "Create " + type + " Website";
 
-  var button =
-    document.getElementById("siteButton").value;
-
-
-  document.getElementById("previewName").innerText =
-    name || "My Business";
-
-  document.getElementById("previewHeading").innerText =
-    heading || "Welcome to My Business";
-
-  document.getElementById("previewDescription").innerText =
-    description || "Tell people about your business...";
-
-  document.getElementById("previewButton").innerText =
-    button || "Contact Us";
+  document.getElementById("formBox").scrollIntoView({
+    behavior:"smooth"
+  });
 }
 
+function generateWebsite(){
 
-function saveWebsite(){
+  let name =
+    document.getElementById("siteName").value.trim();
 
-  var website = {
+  let owner =
+    document.getElementById("ownerName").value.trim();
 
-    name:document.getElementById("siteName").value,
+  let description =
+    document.getElementById("description").value.trim();
 
-    heading:document.getElementById("siteHeading").value,
+  let phone =
+    document.getElementById("phone").value.trim();
 
-    description:document.getElementById("siteDescription").value,
+  let email =
+    document.getElementById("email").value.trim();
 
-    button:document.getElementById("siteButton").value
+  let theme =
+    document.getElementById("theme").value;
 
-  };
-
-
-  localStorage.setItem(
-    "webmakerWebsite",
-    JSON.stringify(website)
-  );
-
-
-  var message =
-    document.getElementById("message");
-
-  message.style.display="block";
-
-  setTimeout(function(){
-
-    message.style.display="none";
-
-  },2500);
-}
-
-
-window.onload=function(){
-
-  var saved =
-    localStorage.getItem("webmakerWebsite");
-
-  if(saved){
-
-    var website =
-      JSON.parse(saved);
-
-    document.getElementById("siteName").value =
-      website.name || "";
-
-    document.getElementById("siteHeading").value =
-      website.heading || "";
-
-    document.getElementById("siteDescription").value =
-      website.description || "";
-
-    document.getElementById("siteButton").value =
-      website.button || "";
-
-    updatePreview();
-
+  if(name === ""){
+    alert("Please enter your website name.");
+    return;
   }
 
-};
+  if(description === ""){
+    description =
+      "Welcome to our website. We provide quality services and solutions.";
+  }
+
+  document.getElementById("previewName").innerText =
+    name;
+
+  document.getElementById("previewOwner").innerText =
+    owner || selectedType + " Website";
+
+  document.getElementById("previewDescription").innerText =
+    description;
+
+  document.getElementById("previewContact").innerHTML =
+    "📞 " + (phone || "Not provided") +
+    "<br><br>📧 " + (email || "Not provided");
+
+  let header =
+    document.getElementById("previewHead");
+
+  if(theme === "purple"){
+    header.style.background =
+      "linear-gradient(135deg,#7c3aed,#ec4899)";
+  }
+
+  else if(theme === "green"){
+    header.style.background =
+      "linear-gradient(135deg,#059669,#14b8a6)";
+  }
+
+  else if(theme === "dark"){
+    header.style.background =
+      "linear-gradient(135deg,#111827,#374151)";
+  }
+
+  else{
+    header.style.background =
+      "linear-gradient(135deg,#1677ff,#7138ff)";
+  }
+
+  document.getElementById("previewBox").classList.remove("hidden");
+
+  document.getElementById("previewBox").scrollIntoView({
+    behavior:"smooth"
+  });
+}
 
 </script>
 
 </body>
-</html>
+  </html>
