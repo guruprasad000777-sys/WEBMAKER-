@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WEBMAKER</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#090d17;
+  color:white;
+}
+
+header{
+  height:70px;
+  padding:0 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #252c3d;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:bold;
+}
+
+button{
+  border:0;
+  cursor:pointer;
+  font-size:16px;
+}
+
+.top-btn{
+  background:white;
+  color:#111827;
+  padding:11px 17px;
+  border-radius:9px;
+  font-weight:bold;
+}
+
+.page{
+  display:none;
+  min-height:calc(100vh - 70px);
+  padding:45px 20px;
+}
+
+.active{
+  display:block;
+}
+
+.hero{
+  max-width:850px;
+  margin:auto;
+  text-align:center;
+  padding:65px 10px;
+}
+
+.hero h1{
+  font-size:46px;
+  line-height:1.1;
+}
+
+.hero h1 span{
+  color:#7c5cff;
+}
+
+.hero p{
+  color:#aeb6c8;
+  max-width:600px;
+  margin:20px auto 30px;
+  line-height:1.6;
+}
+
+.main-btn{
+  background:#7c5cff;
+  color:white;
+  padding:15px 24px;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+.cards{
+  max-width:1000px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.card{
+  background:#151b29;
+  border:1px solid #273044;
+  border-radius:17px;
+  padding:30px 20px;
+  text-align:center;
+  cursor:pointer;
+}
+
+.card:hover{
+  border-color:#7c5cff;
+}
+
+.icon{
+  font-size:42px;
+  margin-bottom:15px;
+}
+
+.card h3{
+  margin-bottom:10px;
+}
+
+.card p{
+  color:#aeb6c8;
+  line-height:1.5;
+}
+
+.back{
+  background:#252d40;
+  color:white;
+  padding:10px 17px;
+  border-radius:8px;
+  margin-bottom:25px;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.title h1{
+  font-size:36px;
+  margin-bottom:10px;
+}
+
+.title p{
+  color:#aeb6c8;
+}
+
+.editor{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.panel{
+  background:#151b29;
+  border:1px solid #273044;
+  border-radius:16px;
+  padding:25px;
+}
+
+.panel h2{
+  margin-bottom:20px;
+}
+
+label{
+  display:block;
+  margin:16px 0 7px;
+  font-weight:bold;
+}
+
+input,textarea{
+  width:100%;
+  padding:13px;
+  border-radius:8px;
+  border:1px solid #354057;
+  background:#0b101c;
+  color:white;
+  font-size:16px;
+}
+
+textarea{
+  min-height:110px;
+  resize:vertical;
+}
+
+.save{
+  width:100%;
+  margin-top:22px;
+  padding:14px;
+  border-radius:9px;
+  background:#7c5cff;
+  color:white;
+  font-weight:bold;
+}
+
+.preview{
+  background:white;
+  color:#111827;
+  min-height:430px;
+  border-radius:13px;
+  overflow:hidden;
+}
+
+.preview-top{
+  padding:18px;
+  border-bottom:1px solid #ddd;
+  font-weight:bold;
+}
+
+.preview-body{
+  padding:70px 25px;
+  text-align:center;
+}
+
+.preview-body h1{
+  font-size:30px;
+  margin-bottom:18px;
+}
+
+.preview-body p{
+  color:#555;
+  line-height:1.6;
+  margin-bottom:25px;
+}
+
+.preview-body button{
+  background:#7c5cff;
+  color:white;
+  padding:12px 22px;
+  border-radius:8px;
+}
+
+.message{
+  display:none;
+  position:fixed;
+  left:50%;
+  bottom:25px;
+  transform:translateX(-50%);
+  background:#151b29;
+  border:1px solid #7c5cff;
+  padding:15px 22px;
+  border-radius:10px;
+  z-index:10;
+}
+
+@media(max-width:750px){
+  .cards{
+    grid-template-columns:1fr;
+  }
+
+  .editor{
+    grid-template-columns:1fr;
+  }
+
+  .hero h1{
+    font-size:36px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WEBMAKER</div>
+  <button class="top-btn" onclick="showPage('choose')">
+    Start Creating
+  </button>
+</header>
+
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+  <div class="hero">
+    <h1>
+      Build Your Website
+      <br>
+      <span>In Minutes.</span>
+    </h1>
+
+    <p>
+      Create beautiful websites easily with WEBMAKER.
+      No coding experience required.
+    </p>
+
+    <button class="main-btn" onclick="showPage('choose')">
+      🚀 Create Website
+    </button>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>Easy Design</h3>
+      <p>Customize your website easily.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>Fast Builder</h3>
+      <p>Build websites quickly.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h3>Publish</h3>
+      <p>Publish your website online.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CHOOSE -->
+<section id="choose" class="page">
+
+  <button class="back" onclick="showPage('home')">
+    ← Back
+  </button>
+
+  <div class="title">
+    <h1>Create Your Website 🚀</h1>
+    <p>Choose what you want to create.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card" onclick="openEditor('Business Website')">
+      <div class="icon">💼</div>
+      <h3>Business Website</h3>
+      <p>Create a professional business website.</p>
+    </div>
+
+    <div class="card" onclick="openEditor('Portfolio')">
+      <div class="icon">👨‍💻</div>
+      <h3>Portfolio</h3>
+      <p>Create your personal portfolio.</p>
+    </div>
+
+    <div class="card" onclick="openEditor('Online Shop')">
+      <div class="icon">🛒</div>
+      <h3>Online Shop</h3>
+      <p>Create your own online store.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- EDITOR -->
+<section id="editorPage" class="page">
+
+  <button class="back" onclick="showPage('choose')">
+    ← Back
+  </button>
+
+  <div class="title">
+    <h1>Website Editor 🛠️</h1>
+    <p id="typeText">Create your website.</p>
+  </div>
+
+  <div class="editor">
+
+    <!-- CONTROLS -->
+    <div class="panel">
+
+      <h2>Customize</h2>
+
+      <label>Website Name</label>
+      <input
+        id="siteName"
+        type="text"
+        placeholder="My Business"
+        oninput="updatePreview()"
+      >
+
+      <label>Heading</label>
+      <input
+        id="siteHeading"
+        type="text"
+        placeholder="Welcome to My Business"
+        oninput="updatePreview()"
+      >
+
+      <label>Description</label>
+      <textarea
+        id="siteDescription"
+        placeholder="Tell people about your business..."
+        oninput="updatePreview()"
+      ></textarea>
+
+      <label>Button Text</label>
+      <input
+        id="siteButton"
+        type="text"
+        placeholder="Contact Us"
+        oninput="updatePreview()"
+      >
+
+      <button class="save" onclick="saveWebsite()">
+        💾 Save Website
+      </button>
+
+    </div>
+
+
+    <!-- LIVE PREVIEW -->
+    <div class="panel">
+
+      <h2>Live Preview 👀</h2>
+
+      <div class="preview">
+
+        <div class="preview-top">
+          <span id="previewName">My Business</span>
+        </div>
+
+        <div class="preview-body">
+
+          <h1 id="previewHeading">
+            Welcome to My Business
+          </h1>
+
+          <p id="previewDescription">
+            Tell people about your business...
+          </p>
+
+          <button id="previewButton">
+            Contact Us
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<div id="message" class="message">
+  Website saved successfully! 🎉
+</div>
+
+
+<script>
+
+function showPage(page){
+
+  document.querySelectorAll(".page").forEach(function(p){
+    p.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  window.scrollTo(0,0);
+}
+
+
+function openEditor(type){
+
+  showPage("editorPage");
+
+  document.getElementById("typeText").innerText =
+    "Create your " + type + ".";
+}
+
+
+function updatePreview(){
+
+  var name =
+    document.getElementById("siteName").value;
+
+  var heading =
+    document.getElementById("siteHeading").value;
+
+  var description =
+    document.getElementById("siteDescription").value;
+
+  var button =
+    document.getElementById("siteButton").value;
+
+
+  document.getElementById("previewName").innerText =
+    name || "My Business";
+
+  document.getElementById("previewHeading").innerText =
+    heading || "Welcome to My Business";
+
+  document.getElementById("previewDescription").innerText =
+    description || "Tell people about your business...";
+
+  document.getElementById("previewButton").innerText =
+    button || "Contact Us";
+}
+
+
+function saveWebsite(){
+
+  var website = {
+
+    name:document.getElementById("siteName").value,
+
+    heading:document.getElementById("siteHeading").value,
+
+    description:document.getElementById("siteDescription").value,
+
+    button:document.getElementById("siteButton").value
+
+  };
+
+
+  localStorage.setItem(
+    "webmakerWebsite",
+    JSON.stringify(website)
+  );
+
+
+  var message =
+    document.getElementById("message");
+
+  message.style.display="block";
+
+  setTimeout(function(){
+
+    message.style.display="none";
+
+  },2500);
+}
+
+
+window.onload=function(){
+
+  var saved =
+    localStorage.getItem("webmakerWebsite");
+
+  if(saved){
+
+    var website =
+      JSON.parse(saved);
+
+    document.getElementById("siteName").value =
+      website.name || "";
+
+    document.getElementById("siteHeading").value =
+      website.heading || "";
+
+    document.getElementById("siteDescription").value =
+      website.description || "";
+
+    document.getElementById("siteButton").value =
+      website.button || "";
+
+    updatePreview();
+
+  }
+
+};
+
+</script>
+
+</body>
+</html>
